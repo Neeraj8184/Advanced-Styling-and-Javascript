@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Styling & JavaScript</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background: #4a5568; color: white; padding: 15px; text-align: center; }
+    main { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; padding: 20px; }
+    section { padding: 15px; border: 1px solid #ccc; border-radius: 8px; background: #f9f9f9; }
+
+    /* Responsive Design */
+    @media(max-width: 1024px) {
+      main { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width: 600px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    button { margin-top: 10px; padding: 8px 12px; background: #4a5568; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #2d3748; }
+
+    #quiz-result { font-weight: bold; margin-top: 10px; }
+    #joke { margin-top: 10px; padding: 10px; background: #edf2f7; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Advanced Styling and JavaScript</h1>
+  </header>
+
+  <main>
+    <!-- Step 1: Responsive Design -->
+    <section>
+      <h2>Responsive Design</h2>
+      <p>Resize the window to see layout adjust for mobile, tablet, and desktop.</p>
+    </section>
+
+    <!-- Step 2: Interactive Quiz -->
+    <section>
+      <h2>Quick Quiz</h2>
+      <p>Which language is used for styling web pages?</p>
+      <label><input type="radio" name="q1" value="HTML"> HTML</label><br>
+      <label><input type="radio" name="q1" value="CSS"> CSS</label><br>
+      <label><input type="radio" name="q1" value="JavaScript"> JavaScript</label><br>
+      <button onclick="checkAnswer()">Submit</button>
+      <p id="quiz-result"></p>
+    </section>
+
+    <!-- Step 3: Fetch API Data -->
+    <section>
+      <h2>Random Joke API</h2>
+      <button onclick="getJoke()">Get a Joke</button>
+      <p id="joke">Click the button to load a joke 🎭</p>
+    </section>
+  </main>
+
+  <script>
+    // Quiz Logic
+    function checkAnswer() {
+      let selected = document.querySelector('input[name="q1"]:checked');
+      let result = document.getElementById("quiz-result");
+      if (!selected) {
+        result.textContent = "⚠️ Please select an answer.";
+        result.style.color = "orange";
+      } else if (selected.value === "CSS") {
+        result.textContent = "✅ Correct! CSS is used for styling.";
+        result.style.color = "green";
+      } else {
+        result.textContent = "❌ Wrong! Try again.";
+        result.style.color = "red";
+      }
+    }
+
+    // Fetch API Joke
+    async function getJoke() {
+      try {
+        let response = await fetch("https://official-joke-api.appspot.com/random_joke");
+        let data = await response.json();
+        document.getElementById("joke").textContent = data.setup + " 😂 " + data.punchline;
+      } catch (error) {
+        document.getElementById("joke").textContent = "⚠️ Failed to fetch joke. Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
